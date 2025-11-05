@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TV Series Tracker</title>
+  <meta name="theme-color" content="#111111">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>TV Series Tracker</h1>
+    <p class="muted">Track seasons & episodes. Tap an episode tile to tick it as watched.</p>
+    <div class="tabs">
+      <button id="tab-list" class="tab active">My Shows</button>
+      <button id="tab-add" class="tab">Add Show</button>
+      <div class="spacer"></div>
+      <button id="btn-export" class="btn small">Export</button>
+      <label class="btn small file-label">
+        Import
+        <input id="file-import" type="file" accept="application/json" hidden>
+      </label>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="list-view"></section>
+
+    <section id="add-view" class="hidden">
+      <article class="section">
+        <div class="section-head">
+          <strong>Add a show</strong>
+          <label class="switch">
+            <input type="checkbox" id="use-internet" checked>
+            <span>Use internet</span>
+          </label>
+        </div>
+
+        <div class="form">
+          <label>
+            <span>Series title</span>
+            <input id="title" class="input" placeholder="e.g. Breaking Bad">
+          </label>
+
+          <div id="manual-fields" class="hidden two-col">
+            <label>
+              <span>Number of seasons</span>
+              <input id="manual-seasons" class="input" type="number" value="1" min="0">
+            </label>
+            <label>
+              <span>Episodes per season</span>
+              <input id="manual-episodes" class="input" type="number" value="10" min="0">
+            </label>
+          </div>
+
+          <div class="actions">
+            <button id="add-btn" class="btn primary">Add show</button>
+            <span id="status" class="muted"></span>
+          </div>
+          <p class="muted small">Auto-fetch uses TVMaze (no API key). If offline or not found, switch off “Use internet” and add manually.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span class="muted">PWA: Works offline. Your data is saved in your browser (LocalStorage).</span>
+  </footer>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js');
+      });
+    }
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
